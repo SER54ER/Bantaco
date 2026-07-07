@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Bantaco, restaurante de tacos y comida mexicana en Aguascalientes. Menú, banquetes, ubicación y contacto por WhatsApp." />
+  <title>Bantaco | Tacos, comida mexicana y banquetes en Aguascalientes</title>
+  <link rel="icon" type="image/png" href="img/logo-bantaco.png" />
+
+  <style>
+    :root {
+      --negro: #101010;
+      --carbon: #1b1715;
+      --blanco: #fffaf1;
+      --crema: #f7ead4;
+      --tierra: #9a5a24;
+      --rojo: #8f1d17;
+      --rojo-oscuro: #5d120f;
+      --amarillo: #f3b23b;
+      --verde: #2f7d4a;
+      --gris: #6f6861;
+      --borde: rgba(16, 16, 16, 0.12);
+      --sombra: 0 22px 70px rgba(16, 16, 16, 0.16);
+      --radio: 8px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--blanco);
+      color: var(--negro);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    .container {
+      width: min(100% - 32px, var(--max));
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 92px 0;
+    }
+
+    .section-title {
+      max-width: 720px;
+      margin-bottom: 34px;
+    }
+
+    .eyebrow {
+      color: var(--rojo);
+      font-size: 0.76rem;
+      font-weight: 900;
+      letter-spacing: 0.13em;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3 {
+      color: var(--negro);
+      line-height: 1.05;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 8vw, 7rem);
+      letter-spacing: -0.04em;
+      max-width: 920px;
+    }
+
+    h2 {
+      font-size: clamp(2.1rem, 4vw, 4rem);
+      letter-spacing: -0.035em;
+    }
+
+    h3 {
+      font-size: 1.08rem;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      color: var(--gris);
+      font-size: 1rem;
+    }
+
+    .lead {
+      color: rgba(255, 250, 241, 0.86);
+      font-size: clamp(1.05rem, 2vw, 1.28rem);
+      max-width: 680px;
+    }
+
+    .btn {
+      align-items: center;
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      font-weight: 900;
+      gap: 10px;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 22px;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease, color 180ms ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--amarillo);
+      box-shadow: 0 12px 30px rgba(243, 178, 59, 0.25);
+      color: var(--negro);
+    }
+
+    .btn-primary:hover {
+      background: #ffc65a;
+    }
+
+    .btn-dark {
+      background: var(--negro);
+      color: var(--blanco);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(255, 250, 241, 0.28);
+      color: var(--blanco);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 250, 241, 0.1);
+    }
+
+    .site-header {
+      backdrop-filter: blur(18px);
+      background: rgba(16, 16, 16, 0.82);
+      border-bottom: 1px solid rgba(255, 250, 241, 0.1);
+      left: 0;
+      position: fixed;
+      right: 0;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav {
+      align-items: center;
+      display: flex;
+      justify-content: space-between;
+      min-height: 74px;
+    }
+
+    .logo {
+      align-items: center;
+      color: var(--blanco);
+      display: inline-flex;
+      font-weight: 950;
+      gap: 10px;
+      letter-spacing: -0.03em;
+    }
+
+    .logo-mark {
+      background: #f7e420;
+      border-radius: 50%;
+      box-shadow: 0 0 0 1px rgba(255, 250, 241, 0.18), 0 10px 24px rgba(0, 0, 0, 0.18);
+      display: block;
+      height: 48px;
+      object-fit: contain;
+      padding: 2px;
+      width: 48px;
+    }
+
+    .nav-links {
+      align-items: center;
+      display: flex;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      border-radius: 999px;
+      color: rgba(255, 250, 241, 0.78);
+      display: inline-flex;
+      font-size: 0.92rem;
+      font-weight: 750;
+      padding: 9px 12px;
+      transition: background 180ms ease, color 180ms ease;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255, 250, 241, 0.1);
+      color: var(--blanco);
+    }
+
+    .menu-toggle {
+      background: transparent;
+      border: 1px solid rgba(255, 250, 241, 0.18);
+      border-radius: 999px;
+      color: var(--blanco);
+      cursor: pointer;
+      display: none;
+      height: 42px;
+      padding: 0 14px;
+    }
+
+    .hero {
+      background:
+        linear-gradient(90deg, rgba(16, 16, 16, 0.92), rgba(16, 16, 16, 0.64), rgba(16, 16, 16, 0.28)),
+        url("img/hero-bantaco-inicio-promocional.png") top center / cover;
+      color: var(--blanco);
+      min-height: 100svh;
+      padding: 132px 0 58px;
+      position: relative;
+    }
+
+    .hero::after {
+      background: linear-gradient(180deg, transparent, rgba(16, 16, 16, 0.2));
+      bottom: 0;
+      content: "";
+      height: 160px;
+      left: 0;
+      pointer-events: none;
+      position: absolute;
+      right: 0;
+    }
+
+    .hero-grid {
+      align-items: end;
+      display: grid;
+      gap: 38px;
+      grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.65fr);
+      min-height: calc(100svh - 190px);
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      color: var(--blanco);
+      margin-bottom: 22px;
+    }
+
+    .hero-actions {
+      align-items: center;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .hero-panel {
+      background: rgba(255, 250, 241, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radio);
+      box-shadow: var(--sombra);
+      color: var(--negro);
+      padding: 24px;
+    }
+
+    .hero-panel p {
+      color: #4c443d;
+      margin-top: 10px;
+    }
+
+    .quick-facts {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .fact {
+      align-items: center;
+      border-top: 1px solid var(--borde);
+      display: flex;
+      justify-content: space-between;
+      padding-top: 12px;
+    }
+
+    .fact strong {
+      color: var(--rojo);
+      font-size: 0.92rem;
+    }
+
+    .story {
+      background: var(--crema);
+    }
+
+    .story-grid {
+      align-items: center;
+      display: grid;
+      gap: 44px;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    }
+
+    .story-photo {
+      aspect-ratio: 4 / 5;
+      background:
+        linear-gradient(180deg, rgba(143, 29, 23, 0.18), rgba(16, 16, 16, 0.08)),
+        url("img/historia-bantaco-trompo.png") center / cover;
+      border-radius: var(--radio);
+      box-shadow: var(--sombra);
+      min-height: 420px;
+    }
+
+    .story-copy {
+      display: grid;
+      gap: 18px;
+    }
+
+    .signature {
+      border-left: 4px solid var(--rojo);
+      color: var(--negro);
+      font-size: 1.18rem;
+      font-weight: 850;
+      padding-left: 18px;
+    }
+
+    .menu-section {
+      background: var(--blanco);
+    }
+
+    .category-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .tab-btn {
+      background: #fff;
+      border: 1px solid var(--borde);
+      border-radius: 999px;
+      color: var(--carbon);
+      cursor: pointer;
+      font-weight: 850;
+      padding: 10px 16px;
+      transition: background 180ms ease, color 180ms ease, border 180ms ease, transform 180ms ease;
+    }
+
+    .tab-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .tab-btn.active {
+      background: var(--rojo);
+      border-color: var(--rojo);
+      color: var(--blanco);
+    }
+
+    .menu-grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .product-card {
+      background: #fff;
+      border: 1px solid var(--borde);
+      border-radius: var(--radio);
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 180ms ease, box-shadow 180ms ease, border 180ms ease;
+    }
+
+    .product-card:hover {
+      border-color: rgba(143, 29, 23, 0.36);
+      box-shadow: 0 18px 42px rgba(16, 16, 16, 0.1);
+      transform: translateY(-4px);
+    }
+
+    .product-image {
+      aspect-ratio: 4 / 3;
+      background: linear-gradient(135deg, var(--rojo-oscuro), var(--tierra) 55%, var(--amarillo));
+      overflow: hidden;
+      position: relative;
+    }
+
+    .product-image img {
+      display: block;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 300ms ease;
+      width: 100%;
+    }
+
+    .product-card:hover .product-image img {
+      transform: scale(1.05);
+    }
+
+    .product-card:focus-visible {
+      border-color: var(--amarillo);
+      box-shadow: 0 0 0 4px rgba(243, 178, 59, 0.32), 0 18px 42px rgba(16, 16, 16, 0.1);
+      outline: none;
+      transform: translateY(-4px);
+    }
+
+    .gallery-item {
+      background: linear-gradient(135deg, var(--rojo-oscuro), var(--tierra) 55%, var(--amarillo));
+      overflow: hidden;
+      position: relative;
+    }
+
+    .gallery-item img {
+      height: 100%;
+      object-fit: cover;
+      transition: transform 300ms ease;
+      width: 100%;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .fallback-label {
+      align-items: center;
+      color: rgba(255, 250, 241, 0.92);
+      display: none;
+      font-size: 0.9rem;
+      font-weight: 950;
+      inset: 0;
+      justify-content: center;
+      letter-spacing: 0.04em;
+      padding: 22px;
+      position: absolute;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .is-fallback .fallback-label {
+      display: flex;
+    }
+
+    .is-fallback img {
+      opacity: 0;
+    }
+
+    .product-info {
+      display: grid;
+      gap: 10px;
+      padding: 18px;
+    }
+
+    .product-top {
+      align-items: start;
+      display: flex;
+      gap: 14px;
+      justify-content: space-between;
+    }
+
+    .price {
+      background: rgba(243, 178, 59, 0.2);
+      border-radius: 999px;
+      color: var(--rojo-oscuro);
+      flex: 0 0 auto;
+      font-weight: 950;
+      padding: 5px 10px;
+    }
+
+    .product-info p {
+      font-size: 0.94rem;
+    }
+
+    .gallery {
+      background: var(--carbon);
+      color: var(--blanco);
+    }
+
+    .gallery h2,
+    .gallery h3 {
+      color: var(--blanco);
+    }
+
+    .gallery p {
+      color: rgba(255, 250, 241, 0.72);
+    }
+
+    .gallery-grid {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .gallery-item {
+      aspect-ratio: 1 / 1;
+      border: 1px solid rgba(255, 250, 241, 0.13);
+      border-radius: var(--radio);
+      cursor: pointer;
+    }
+
+    .gallery-item.wide {
+      aspect-ratio: 2 / 1;
+      grid-column: span 2;
+    }
+
+    .banquetes {
+      background:
+        linear-gradient(90deg, rgba(93, 18, 15, 0.96), rgba(143, 29, 23, 0.88)),
+        url("img/bantaco-banquetes.jpg") center / cover;
+      color: var(--blanco);
+    }
+
+    .banquetes-grid {
+      align-items: center;
+      display: grid;
+      gap: 34px;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 0.72fr);
+    }
+
+    .banquetes h2,
+    .banquetes h3 {
+      color: var(--blanco);
+    }
+
+    .banquetes p {
+      color: rgba(255, 250, 241, 0.82);
+    }
+
+    .service-list {
+      display: grid;
+      gap: 12px;
+      list-style: none;
+      margin-top: 22px;
+    }
+
+    .service-list li {
+      align-items: center;
+      background: rgba(255, 250, 241, 0.1);
+      border: 1px solid rgba(255, 250, 241, 0.14);
+      border-radius: var(--radio);
+      display: flex;
+      font-weight: 800;
+      gap: 10px;
+      padding: 12px 14px;
+    }
+
+    .service-list li::before {
+      background: var(--amarillo);
+      border-radius: 50%;
+      content: "";
+      flex: 0 0 auto;
+      height: 9px;
+      width: 9px;
+    }
+
+    .banquete-card {
+      background: rgba(255, 250, 241, 0.94);
+      border-radius: var(--radio);
+      box-shadow: var(--sombra);
+      padding: 26px;
+    }
+
+    .banquete-card h3 {
+      color: var(--negro);
+      margin-bottom: 10px;
+    }
+
+    .banquete-card p {
+      color: #4c443d;
+      margin-bottom: 18px;
+    }
+
+    .location-grid {
+      display: grid;
+      gap: 28px;
+      grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+    }
+
+    .location-card {
+      align-self: stretch;
+      background: var(--negro);
+      border-radius: var(--radio);
+      color: var(--blanco);
+      display: grid;
+      padding: 28px;
+    }
+
+    .location-card h3 {
+      color: var(--blanco);
+      margin-bottom: 10px;
+    }
+
+    .location-card p {
+      color: rgba(255, 250, 241, 0.76);
+      margin-bottom: 20px;
+    }
+
+    .map-wrap {
+      border: 1px solid var(--borde);
+      border-radius: var(--radio);
+      box-shadow: var(--sombra);
+      min-height: 420px;
+      overflow: hidden;
+    }
+
+    .map-wrap iframe {
+      border: 0;
+      height: 100%;
+      min-height: 420px;
+      width: 100%;
+    }
+
+    .reviews {
+      background: var(--crema);
+    }
+
+    .review-grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .review-card {
+      background: #fff;
+      border: 1px solid var(--borde);
+      border-radius: var(--radio);
+      padding: 22px;
+    }
+
+    .stars {
+      color: var(--amarillo);
+      font-size: 1.08rem;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+
+    .review-card blockquote {
+      color: #3d3834;
+      font-weight: 650;
+      margin-bottom: 18px;
+    }
+
+    .review-card cite {
+      color: var(--rojo);
+      font-style: normal;
+      font-weight: 900;
+    }
+
+    .contact {
+      background: var(--negro);
+      color: var(--blanco);
+      padding: 74px 0;
+      text-align: center;
+    }
+
+    .contact h2 {
+      color: var(--blanco);
+      margin: 0 auto 14px;
+      max-width: 780px;
+    }
+
+    .contact p {
+      color: rgba(255, 250, 241, 0.74);
+      margin: 0 auto 28px;
+      max-width: 640px;
+    }
+
+    .footer {
+      background: #090909;
+      color: rgba(255, 250, 241, 0.68);
+      padding: 26px 0;
+    }
+
+    .footer-inner {
+      align-items: center;
+      display: flex;
+      gap: 18px;
+      justify-content: space-between;
+    }
+
+    .footer strong {
+      color: var(--blanco);
+    }
+
+    .modal {
+      align-items: center;
+      background: rgba(16, 16, 16, 0.84);
+      display: none;
+      inset: 0;
+      justify-content: center;
+      padding: 20px;
+      position: fixed;
+      z-index: 2000;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      animation: modalIn 180ms ease forwards;
+      background: var(--blanco);
+      border-radius: var(--radio);
+      box-shadow: 0 34px 90px rgba(0, 0, 0, 0.32);
+      max-height: 92svh;
+      max-width: 920px;
+      overflow: hidden;
+      position: relative;
+      width: min(100%, 920px);
+    }
+
+    .modal-image-wrap {
+      background: linear-gradient(135deg, var(--rojo-oscuro), var(--tierra), var(--amarillo));
+      max-height: 68svh;
+      min-height: 280px;
+      position: relative;
+    }
+
+    .modal img {
+      background: var(--carbon);
+      height: min(68svh, 620px);
+      object-fit: contain;
+      width: 100%;
+    }
+
+    .modal-body {
+      display: grid;
+      gap: 8px;
+      padding: 20px;
+    }
+
+    .modal-close {
+      align-items: center;
+      background: rgba(16, 16, 16, 0.84);
+      border: 1px solid rgba(255, 250, 241, 0.22);
+      border-radius: 50%;
+      color: var(--blanco);
+      cursor: pointer;
+      display: inline-flex;
+      font-size: 1.3rem;
+      height: 42px;
+      justify-content: center;
+      position: absolute;
+      right: 12px;
+      top: 12px;
+      width: 42px;
+      z-index: 2;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 600ms ease, transform 600ms ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @media (max-width: 980px) {
+      .nav-links {
+        background: rgba(16, 16, 16, 0.98);
+        border-bottom: 1px solid rgba(255, 250, 241, 0.1);
+        display: none;
+        left: 0;
+        padding: 12px 16px 18px;
+        position: absolute;
+        right: 0;
+        top: 74px;
+      }
+
+      .nav-links.open {
+        display: grid;
+      }
+
+      .nav-links a {
+        padding: 12px 14px;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .hero {
+        background:
+          linear-gradient(180deg, rgba(16, 16, 16, 0.92), rgba(16, 16, 16, 0.46)),
+          url("img/hero-bantaco-inicio-promocional.png") top center / cover;
+      }
+
+      .hero-grid,
+      .story-grid,
+      .banquetes-grid,
+      .location-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-grid {
+        align-items: center;
+        min-height: auto;
+      }
+
+      .hero-panel {
+        max-width: 560px;
+      }
+
+      .menu-grid,
+      .review-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        width: min(100% - 24px, var(--max));
+      }
+
+      .section {
+        padding: 70px 0;
+      }
+
+      h1 {
+        font-size: clamp(2.8rem, 17vw, 4.5rem);
+      }
+
+      .hero {
+        padding-top: 112px;
+      }
+
+      .hero-actions,
+      .contact-actions {
+        align-items: stretch;
+        display: grid;
+        width: 100%;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .hero-panel {
+        padding: 20px;
+      }
+
+      .story-photo {
+        min-height: 330px;
+      }
+
+      .menu-grid,
+      .review-grid,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-item.wide {
+        aspect-ratio: 1 / 1;
+        grid-column: span 1;
+      }
+
+      .product-top {
+        align-items: flex-start;
+      }
+
+      .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .modal {
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Navegación principal">
+      <a class="logo" href="#inicio" aria-label="Ir al inicio de Bantaco">
+        <img class="logo-mark" src="img/logo-bantaco.png" alt="Logo de Taquería Bantaco" />
+        <span>Bantaco</span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navLinks">
+        Menú
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#historia">Historia</a></li>
+        <li><a href="#menu">Menú</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#banquetes">Banquetes</a></li>
+        <li><a href="#ubicacion">Ubicación</a></li>
+        <li><a href="#resenas">Reseñas</a></li>
+        <li><a href="#contacto">WhatsApp</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <p class="eyebrow">Tacos y banquetes en Aguascalientes</p>
+          <h1>El sabor de casa, servido con alma taquera.</h1>
+          <p class="lead">
+            Bantaco celebra la comida mexicana con tacos generosos, recetas cercanas y un servicio pensado para reunirse, compartir y disfrutar sin prisa.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary whatsapp-link" href="#" data-message="Hola, me gustaría recibir información sobre el servicio de banquetes de Bantaco.">
+              Pedir información por WhatsApp
+            </a>
+            <a class="btn btn-outline" href="#menu">Ver menú</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel reveal" aria-label="Presentación de Bantaco">
+          <p class="eyebrow">Bantaco</p>
+          <h2>Auténtico, local y hecho para compartir.</h2>
+          <p>
+            Nacimos en Aguascalientes con una idea sencilla: preparar tacos, tortas y antojitos con sazón familiar, ingredientes bien elegidos y atención cálida para cada mesa y cada evento.
+          </p>
+          <div class="quick-facts">
+            <div class="fact"><span>Especialidad</span><strong>Tacos mexicanos</strong></div>
+            <div class="fact"><span>Servicio</span><strong>Restaurante y banquetes</strong></div>
+            <div class="fact"><span>Contacto</span><strong>Solo WhatsApp</strong></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section story" id="historia">
+      <div class="container story-grid">
+        <div class="story-photo reveal" role="img" aria-label="Cocina y tacos de Bantaco"></div>
+        <div class="story-copy reveal">
+          <div class="section-title">
+            <p class="eyebrow">Nuestra historia</p>
+            <h2>Una taquería familiar con corazón hidrocálido.</h2>
+          </div>
+          <p>
+            Bantaco nació del gusto por reunir a la familia alrededor de una buena tortilla, carne bien sazonada y salsas con carácter. Lo que empezó como una forma de compartir recetas queridas, hoy es un restaurante local que conserva esa cercanía en cada preparación.
+          </p>
+          <p>
+            En nuestra cocina celebramos lo auténtico: tacos, gringas, quesadillas, tortas y especialidades pensadas para quienes buscan sabor mexicano, porciones honestas y un trato amable. Cada pedido se prepara con cuidado, respetando el sazón de casa y el ritmo alegre de Aguascalientes.
+          </p>
+          <p class="signature">
+            Bantaco es comida para quedarse, para llevar y para convertir cualquier evento en una mesa llena.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section menu-section" id="menu">
+      <div class="container">
+        <div class="section-title reveal">
+          <p class="eyebrow">Menú</p>
+          <h2>La carta de Bantaco, estilo Ciudad de México.</h2>
+          <p>
+            Menú basado en la carta original de Bantaco, con los favoritos de la casa listos para disfrutarse.
+          </p>
+        </div>
+
+        <div class="category-tabs reveal" aria-label="Categorías del menú">
+          <button class="tab-btn active" type="button" data-filter="todo">Todo</button>
+          <button class="tab-btn" type="button" data-filter="tacos">Tacos</button>
+          <button class="tab-btn" type="button" data-filter="ordenes">Órdenes</button>
+          <button class="tab-btn" type="button" data-filter="tortas">Tortas</button>
+          <button class="tab-btn" type="button" data-filter="quesadillas">Quesadillas</button>
+          <button class="tab-btn" type="button" data-filter="sincronizadas">Sincronizadas</button>
+          <button class="tab-btn" type="button" data-filter="antojos">Antojos</button>
+          <button class="tab-btn" type="button" data-filter="alambres">Alambres</button>
+          <button class="tab-btn" type="button" data-filter="parrilla">Parrilla</button>
+          <button class="tab-btn" type="button" data-filter="especialidades">Especialidades</button>
+          <button class="tab-btn" type="button" data-filter="burritos">Burritos</button>
+          <button class="tab-btn" type="button" data-filter="papas">Papas</button>
+          <button class="tab-btn" type="button" data-filter="bebidas">Bebidas</button>
+        </div>
+
+        <div class="menu-grid" id="menuGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section gallery" id="galeria">
+      <div class="container">
+        <div class="section-title reveal">
+          <p class="eyebrow">Galería</p>
+          <h2>Productos que se antojan desde la primera vista.</h2>
+          <p>Espacios, ambiente, atención y escenas del lugar para que conozcas la experiencia Bantaco.</p>
+        </div>
+
+        <div class="gallery-grid">
+
+          <div class="gallery-item reveal" data-title="Fachada Bantaco" data-description="El sabor de Bantaco desde Aguascalientes." data-price="" data-image="img/bantaco-fachada.jpg">
+            <img src="img/bantaco-fachada.jpg" alt="Fachada del restaurante Bantaco" loading="lazy" />
+            <span class="fallback-label">Fachada</span>
+          </div>
+          <div class="gallery-item reveal" data-title="Mostrador Bantaco" data-description="Vista del mostrador y la preparación diaria del restaurante." data-price="" data-image="img/bantaco-mostrador.jpg">
+            <img src="img/bantaco-mostrador.jpg" alt="Mostrador de Bantaco" loading="lazy" />
+            <span class="fallback-label">Mostrador</span>
+          </div>
+          <div class="gallery-item wide reveal" data-title="Ambiente familiar" data-description="Un espacio local, cercano y listo para recibir familias y grupos." data-price="" data-image="img/bantaco-salon-familiar.jpg">
+            <img src="img/bantaco-salon-familiar.jpg" alt="Ambiente familiar dentro de Bantaco" loading="lazy" />
+            <span class="fallback-label">Ambiente</span>
+          </div>
+          <div class="gallery-item reveal" data-title="Salon Bantaco" data-description="Mesas, ambiente y servicio para comer en el lugar." data-price="" data-image="img/bantaco-salon.jpg">
+            <img src="img/bantaco-salon.jpg" alt="Salón de Bantaco" loading="lazy" />
+            <span class="fallback-label">Salón</span>
+          </div>
+          <div class="gallery-item wide reveal" data-title="Servicio para banquetes" data-description="Pedidos especiales, eventos, reuniones y taquizas con el sabor de Bantaco." data-price="" data-image="img/bantaco-banquetes.jpg">
+            <img src="img/bantaco-banquetes.jpg" alt="Servicio de banquetes de Bantaco" loading="lazy" />
+            <span class="fallback-label">Banquetes</span>
+          </div>
+          <div class="gallery-item reveal" data-title="Equipo Bantaco" data-description="Atención cercana y preparación diaria con orgullo local." data-price="" data-image="img/bantaco-servicio.jpg">
+            <img src="img/bantaco-servicio.jpg" alt="Equipo de Bantaco atendiendo pedidos" loading="lazy" />
+            <span class="fallback-label">Equipo</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section banquetes" id="banquetes">
+      <div class="container banquetes-grid">
+        <div class="reveal">
+          <p class="eyebrow">Banquetes</p>
+          <h2>Llevamos Bantaco a tu evento.</h2>
+          <p>
+            Ofrecemos servicio de banquetes para reuniones, fiestas, convivios, eventos familiares, celebraciones de empresa y pedidos especiales. Adaptamos el servicio para que tus invitados disfruten tacos y antojitos recién preparados con el sabor de la casa.
+          </p>
+          <ul class="service-list">
+            <li>Eventos familiares y sociales</li>
+            <li>Pedidos especiales para grupos</li>
+            <li>Taquizas, combos y opciones personalizadas</li>
+          </ul>
+        </div>
+
+        <div class="banquete-card reveal">
+          <h3>Agenda tu cotización</h3>
+          <p>
+            Cuéntanos fecha, número aproximado de personas y tipo de evento. El contacto de Bantaco es únicamente por WhatsApp.
+          </p>
+          <a class="btn btn-dark whatsapp-link" href="#" data-message="Hola, me gustaría recibir información sobre el servicio de banquetes de Bantaco.">
+            Contactar por WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ubicacion">
+      <div class="container">
+        <div class="section-title reveal">
+          <p class="eyebrow">Ubicación</p>
+          <h2>Encuentra Bantaco en Aguascalientes.</h2>
+          <p>Mapa integrado con la ubicación de Bantaco en Google Maps.</p>
+        </div>
+
+        <div class="location-grid">
+          <div class="location-card reveal">
+            <div>
+              <h3>Bantaco</h3>
+              <p>Aguascalientes, Aguascalientes, México.</p>
+              <p>Abre la ruta en Google Maps para llegar desde tu ubicación actual.</p>
+            </div>
+            <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=21.87804801104877,-102.2700457005695" target="_blank" rel="noopener">
+              Cómo llegar
+            </a>
+          </div>
+
+          <div class="map-wrap reveal">
+            <iframe
+              title="Mapa de Bantaco en Aguascalientes"
+              src="https://www.google.com/maps/embed?pb=!4v1781244421298!6m8!1m7!1sdRUr7KrWHdjyPoryEVEz3Q!2m2!1d21.87804801104877!2d-102.2700457005695!3f356.90131938215717!4f0!5f1.1924812503605782"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reviews" id="resenas">
+      <div class="container">
+        <div class="section-title reveal">
+          <p class="eyebrow">Opiniones</p>
+          <h2>Clientes felices, mesas llenas.</h2>
+        </div>
+
+        <div class="review-grid">
+          <article class="review-card reveal">
+            <div class="stars" aria-label="5 de 5 estrellas">★★★★★</div>
+            <blockquote>“Los tacos tienen muchísimo sabor y el servicio fue rápido y amable. Se siente como comida hecha con cariño.”</blockquote>
+            <cite>Mariana López</cite>
+          </article>
+
+          <article class="review-card reveal">
+            <div class="stars" aria-label="5 de 5 estrellas">★★★★★</div>
+            <blockquote>“Contratamos Bantaco para una reunión familiar y todos preguntaron de dónde eran los tacos. Excelente atención.”</blockquote>
+            <cite>Rodrigo Chávez</cite>
+          </article>
+
+          <article class="review-card reveal">
+            <div class="stars" aria-label="5 de 5 estrellas">★★★★★</div>
+            <blockquote>“La gringa de pastor y las salsas son una joya. Lugar limpio, moderno y con sabor auténtico.”</blockquote>
+            <cite>Daniela Martínez</cite>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contacto">
+      <div class="container reveal">
+        <p class="eyebrow">Contacto</p>
+        <h2>Para pedidos, eventos y banquetes, escríbenos por WhatsApp.</h2>
+        <p>
+          El único medio de contacto de Bantaco en este sitio es WhatsApp. Te responderemos para ayudarte con información, disponibilidad y cotizaciones.
+        </p>
+        <div class="contact-actions">
+          <a class="btn btn-primary whatsapp-link" href="#" data-message="Hola, me gustaría recibir información sobre el servicio de banquetes de Bantaco.">
+            Abrir WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p><strong>Bantaco</strong> · Aguascalientes, Aguascalientes</p>
+      <p>Contacto únicamente por WhatsApp: 4494971521</p>
+    </div>
+  </footer>
+
+  <div class="modal" id="imageModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button class="modal-close" type="button" aria-label="Cerrar modal">×</button>
+      <div class="modal-image-wrap">
+        <img id="modalImage" src="" alt="" />
+        <span class="fallback-label" id="modalFallback">Bantaco</span>
+      </div>
+      <div class="modal-body">
+        <h3 id="modalTitle">Producto Bantaco</h3>
+        <p id="modalDescription"></p>
+        <strong id="modalPrice"></strong>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Datos generales editables.
+    const whatsappNumber = "524494971521";
+    const defaultWhatsappMessage = "Hola, me gustaría recibir información sobre el servicio de banquetes de Bantaco.";
+
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector("#navLinks");
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const menuGrid = document.querySelector("#menuGrid");
+    const modal = document.querySelector("#imageModal");
+    const modalImage = document.querySelector("#modalImage");
+    const modalFallback = document.querySelector("#modalFallback");
+    const modalTitle = document.querySelector("#modalTitle");
+    const modalDescription = document.querySelector("#modalDescription");
+    const modalPrice = document.querySelector("#modalPrice");
+    const modalClose = document.querySelector(".modal-close");
+
+    const menuItems = [
+      {
+        category: "tacos",
+        title: "Taco pastor o chorizo",
+        description: "Tacos clásicos de la casa. Precio normal y precio con queso.",
+        price: "$15 / $18 c/queso"
+      },
+      {
+        category: "tacos",
+        title: "Tacos clásicos",
+        description: "Bisteck, costilla, chuleta, pechuga, suadero o alambre. Precio normal y con queso.",
+        price: "$16 / $19 c/queso"
+      },
+      {
+        category: "tacos",
+        title: "Taco combinado o arrachera",
+        description: "Opciones más llenadoras para quienes quieren un taco con más carácter.",
+        price: "$20 / $23 c/queso"
+      },
+      {
+        category: "ordenes",
+        title: "Orden de tacos",
+        description: "Pastor, bisteck, pechuga, chuleta o costilla. Disponible sin queso o con queso.",
+        price: "$95 / $100 c/queso"
+      },
+      {
+        category: "ordenes",
+        title: "Orden de arrachera",
+        description: "Orden con arrachera, servida al estilo de la casa. Disponible sin queso o con queso.",
+        price: "$105 / $110 c/queso"
+      },
+      {
+        category: "ordenes",
+        title: "Orden de tacos combinados",
+        description: "Bisteck/pastor, bisteck/chorizo, bisteck/tocino, bisteck/champiñones, chuleta/tocino o pechuga/tocino.",
+        price: "$100 / $105 c/queso"
+      },
+      {
+        category: "quesadillas",
+        title: "Quesadilla sencilla",
+        description: "Tortilla calientita con queso fundido.",
+        price: "$30"
+      },
+      {
+        category: "quesadillas",
+        title: "Quesadilla con guiso",
+        description: "Costilla, chuleta, pechuga, champiñones, pastor o chorizo. Aguacate extra por $10.",
+        price: "$40"
+      },
+      {
+        category: "quesadillas",
+        title: "Quesadilla combinada",
+        description: "Quesadilla con combinación de ingredientes de la casa.",
+        price: "$44"
+      },
+      {
+        category: "quesadillas",
+        title: "Quesadilla de arrachera",
+        description: "Quesadilla con arrachera y queso fundido.",
+        price: "$49"
+      },
+      {
+        category: "tortas",
+        title: "Torta clásica",
+        description: "Bisteck, costilla, chuleta, pechuga, pastor, salchicha o jamón con queso.",
+        price: "$65"
+      },
+      {
+        category: "tortas",
+        title: "Torta especial",
+        description: "Combinado, hawaiana, cubana o alambre, con carne y queso.",
+        price: "$70"
+      },
+      {
+        category: "tortas",
+        title: "Torta de arrachera",
+        description: "Pan suave con arrachera, queso y el sabor taquero de Bantaco.",
+        price: "$80"
+      },
+      {
+        category: "sincronizadas",
+        title: "Sincronizada clásica",
+        description: "Bisteck, costilla, chuleta, pechuga, gringa, jamón o champiñones.",
+        price: "$60"
+      },
+      {
+        category: "sincronizadas",
+        title: "Sincronizada combinada",
+        description: "Combinada o arrachera para un antojo más completo.",
+        price: "$65 / $75 arrachera"
+      },
+      {
+        category: "antojos",
+        title: "Queso fundido natural",
+        description: "Queso fundido al centro para compartir o abrir el apetito.",
+        price: "$60"
+      },
+      {
+        category: "antojos",
+        title: "Queso fundido con guiso",
+        description: "Pastor, bisteck, chorizo, rajas o champiñones.",
+        price: "$68"
+      },
+      {
+        category: "antojos",
+        title: "Queso fundido especial",
+        description: "Combinado, arrachera o especial de cuatro carnes.",
+        price: "$72 / $77 / $110"
+      },
+      {
+        category: "antojos",
+        title: "Volcán clásico",
+        description: "Pastor, bisteck, chorizo, rajas o champiñones. Pídelo por pieza u orden.",
+        price: "$22 pieza / $60 orden"
+      },
+      {
+        category: "antojos",
+        title: "Volcán combinado o arrachera",
+        description: "Combinado o arrachera, servido por pieza u orden.",
+        price: "$25-$28 pieza / $65-$75 orden"
+      },
+      {
+        category: "alambres",
+        title: "Alambre clásico",
+        description: "Incluye chile poblano, cebolla, queso y tocino. Pastor, bisteck, costilla, chuleta o pechuga.",
+        price: "$100"
+      },
+      {
+        category: "alambres",
+        title: "Alambre de arrachera",
+        description: "Arrachera con chile poblano, cebolla, queso y tocino.",
+        price: "$115"
+      },
+      {
+        category: "parrilla",
+        title: "Carne asada clásica",
+        description: "Bisteck, costilla o filete de pollo. Carne y queso extra por $20.",
+        price: "$135"
+      },
+      {
+        category: "parrilla",
+        title: "Carne asada arrachera",
+        description: "Arrachera asada con el sazón de la casa.",
+        price: "$150"
+      },
+      {
+        category: "parrilla",
+        title: "Kilo mixto",
+        description: "Kilo de bisteck, pastor, costilla, chuleta, chorizo y pechuga.",
+        price: "$400"
+      },
+      {
+        category: "parrilla",
+        title: "Kilo de arrachera",
+        description: "Kilo de arrachera para compartir. Orden de cebolla disponible por $20.",
+        price: "$420"
+      },
+      {
+        category: "especialidades",
+        title: "Bantaco Especial",
+        description: "Bisteck, pollo, pastor y queso. Incluye chile poblano, cebolla, queso y tocino.",
+        price: "$110"
+      },
+      {
+        category: "especialidades",
+        title: "Vegetariano",
+        description: "Champiñones, piña, cebolla, morrón y queso. Incluye chile poblano, cebolla, queso y tocino.",
+        price: "$110"
+      },
+      {
+        category: "especialidades",
+        title: "Vaquera",
+        description: "Champiñones, bisteck y queso. Incluye chile poblano, cebolla, queso y tocino.",
+        price: "$110"
+      },
+      {
+        category: "especialidades",
+        title: "No que no?",
+        description: "Bisteck, pollo y queso. Incluye chile poblano, cebolla, queso y tocino.",
+        price: "$110"
+      },
+      {
+        category: "especialidades",
+        title: "El Bandido",
+        description: "Chuleta, pastor y queso. Incluye chile poblano, cebolla, queso y tocino.",
+        price: "$110"
+      },
+      {
+        category: "especialidades",
+        title: "Mexicana",
+        description: "Bisteck, queso y chorizo. Incluye chile poblano, cebolla, queso y tocino.",
+        price: "$110"
+      },
+      {
+        category: "especialidades",
+        title: "Hawaiana",
+        description: "Pastor, tocino, piña y queso. Incluye chile poblano, cebolla, queso y tocino.",
+        price: "$110"
+      },
+      {
+        category: "especialidades",
+        title: "Que me ves",
+        description: "Pastor, bisteck y queso. Incluye chile poblano, cebolla, queso y tocino.",
+        price: "$110"
+      },
+      {
+        category: "burritos",
+        title: "Burrito gigante clásico",
+        description: "Pastor, bisteck, suadero, chuleta o costilla.",
+        price: "$77"
+      },
+      {
+        category: "burritos",
+        title: "Burrito combinado o campechano",
+        description: "Combinado de bisteck y pastor, o campechano de bisteck y chorizo.",
+        price: "$82"
+      },
+      {
+        category: "burritos",
+        title: "Burrito de arrachera",
+        description: "Burrito gigante con arrachera. Plato disponible a partir de $100.",
+        price: "$90"
+      },
+      {
+        category: "papas",
+        title: "Papa con mantequilla",
+        description: "Papa asada sencilla con mantequilla.",
+        price: "$30"
+      },
+      {
+        category: "papas",
+        title: "Papa con queso",
+        description: "Papa asada con queso fundido.",
+        price: "$57"
+      },
+      {
+        category: "papas",
+        title: "Papa con carne y queso",
+        description: "Pastor, bisteck, chorizo o champiñones con queso.",
+        price: "$65"
+      },
+      {
+        category: "papas",
+        title: "Papas combinadas",
+        description: "Pastor y bisteck con queso.",
+        price: "$70"
+      },
+      {
+        category: "papas",
+        title: "Papa de arrachera",
+        description: "Papa asada con arrachera y queso.",
+        price: "$80"
+      },
+      {
+        category: "bebidas",
+        title: "Refresco de vidrio",
+        description: "Refresco frío en envase de vidrio.",
+        price: "$28"
+      },
+      {
+        category: "bebidas",
+        title: "Refresco desechable",
+        description: "Refresco frío en presentación desechable.",
+        price: "$32"
+      },
+      {
+        category: "bebidas",
+        title: "Agua de horchata",
+        description: "Presentaciones de 500 ml y 1 litro.",
+        price: "$25 / $45"
+      },
+      {
+        category: "bebidas",
+        title: "Jarra de agua",
+        description: "Jarra de agua fresca para compartir.",
+        price: "$85"
+      },
+      {
+        category: "bebidas",
+        title: "Refresco mini",
+        description: "Presentación mini para acompañar el antojo.",
+        price: "$16"
+      }
+    ];
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, (character) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        "\"": "&quot;",
+        "'": "&#039;"
+      }[character]));
+    }
+
+        // Fotos optimizadas para las tarjetas del menu; el orden sigue al arreglo menuItems.
+    const menuImages = [
+      "img/menu/taco-pastor-chorizo.jpg",
+      "img/menu/tacos-clasicos.jpg",
+      "img/menu/taco-combinado-arrachera.jpg",
+      "img/menu/orden-tacos.jpg",
+      "img/menu/orden-arrachera.jpg",
+      "img/menu/orden-tacos-combinados.jpg",
+      "img/menu/quesadilla-sencilla.jpg",
+      "img/menu/quesadilla-guiso.jpg",
+      "img/menu/quesadilla-combinada.jpg",
+      "img/menu/quesadilla-arrachera.jpg",
+      "img/menu/torta-clasica.jpg",
+      "img/menu/torta-especial.jpg",
+      "img/menu/torta-arrachera.jpg",
+      "img/menu/sincronizada-clasica.jpg",
+      "img/menu/sincronizada-combinada.jpg",
+      "img/menu/queso-fundido-natural.jpg",
+      "img/menu/queso-fundido-guiso.jpg",
+      "img/menu/queso-fundido-especial.jpg",
+      "img/menu/volcan-clasico.jpg",
+      "img/menu/volcan-combinado-arrachera.jpg",
+      "img/menu/alambre-clasico.jpg",
+      "img/menu/alambre-arrachera.jpg",
+      "img/menu/carne-asada-clasica.jpg",
+      "img/menu/carne-asada-arrachera.jpg",
+      "img/menu/kilo-mixto.jpg",
+      "img/menu/kilo-arrachera.jpg",
+      "img/menu/especialidad-bantaco.jpg",
+      "img/menu/especialidad-vegetariana.jpg",
+      "img/menu/especialidad-vaquera.jpg",
+      "img/menu/especialidad-no-que-no.jpg",
+      "img/menu/especialidad-el-bandido.jpg",
+      "img/menu/especialidad-mexicana.jpg",
+      "img/menu/especialidad-hawaiana.jpg",
+      "img/menu/especialidad-que-me-ves.jpg",
+      "img/menu/burrito-gigante-clasico.jpg",
+      "img/menu/burrito-combinado-campechano.jpg",
+      "img/menu/burrito-arrachera.jpg",
+      "img/menu/papa-mantequilla.jpg",
+      "img/menu/papa-queso.jpg",
+      "img/menu/papa-carne-queso.jpg",
+      "img/menu/papas-combinadas.jpg",
+      "img/menu/papa-arrachera.jpg",
+      "img/menu/refresco-vidrio.jpg",
+      "img/menu/refresco-desechable.jpg",
+      "img/menu/agua-horchata.jpg",
+      "img/menu/jarra-agua.jpg",
+      "img/menu/refresco-mini.jpg"
+    ];
+
+    const menuImageByCategory = {
+      tacos: "img/menu/tacos-clasicos.jpg",
+      ordenes: "img/menu/orden-tacos.jpg",
+      quesadillas: "img/menu/quesadilla-guiso.jpg",
+      tortas: "img/menu/torta-clasica.jpg",
+      sincronizadas: "img/menu/sincronizada-clasica.jpg",
+      antojos: "img/menu/queso-fundido-especial.jpg",
+      alambres: "img/menu/alambre-clasico.jpg",
+      parrilla: "img/menu/carne-asada-clasica.jpg",
+      especialidades: "img/menu/especialidad-bantaco.jpg",
+      burritos: "img/menu/burrito-gigante-clasico.jpg",
+      papas: "img/menu/papa-carne-queso.jpg",
+      bebidas: "img/menu/refresco-vidrio.jpg"
+    };
+
+
+    function getMenuImage(item, index) {
+      return menuImages[index] || menuImageByCategory[item.category] || "img/menu/tacos-clasicos.jpg";
+    }
+
+    function renderMenuItems() {
+      menuGrid.innerHTML = menuItems.map((item, index) => {
+        const image = getMenuImage(item, index);
+        return `
+        <article class="product-card reveal" role="button" tabindex="0" data-category="${escapeHTML(item.category)}" data-title="${escapeHTML(item.title)}" data-description="${escapeHTML(item.description)}" data-price="${escapeHTML(item.price)}" data-image="${escapeHTML(image)}">
+          <div class="product-image">
+            <img src="${escapeHTML(image)}" alt="${escapeHTML(item.title)}" loading="lazy">
+            <span class="fallback-label">${escapeHTML(item.title)}</span>
+          </div>
+          <div class="product-info">
+            <div class="product-top"><h3>${escapeHTML(item.title)}</h3><span class="price">${escapeHTML(item.price)}</span></div>
+            <p>${escapeHTML(item.description)}</p>
+          </div>
+        </article>
+      `;
+      }).join("");
+    }
+
+    renderMenuItems();
+
+    const productCards = document.querySelectorAll(".product-card");
+    const clickableImages = document.querySelectorAll(".gallery-item, .product-card");
+
+    function buildWhatsappUrl(message) {
+      return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message || defaultWhatsappMessage)}`;
+    }
+
+    document.querySelectorAll(".whatsapp-link").forEach((link) => {
+      const message = link.dataset.message || defaultWhatsappMessage;
+      link.href = buildWhatsappUrl(message);
+      link.target = "_blank";
+      link.rel = "noopener";
+    });
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    tabButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const filter = button.dataset.filter;
+
+        tabButtons.forEach((item) => item.classList.remove("active"));
+        button.classList.add("active");
+
+        productCards.forEach((card) => {
+          const shouldShow = filter === "todo" || card.dataset.category === filter;
+          card.style.display = shouldShow ? "" : "none";
+        });
+      });
+    });
+
+    function openModal(item) {
+      const title = item.dataset.title || item.querySelector("h3")?.textContent?.trim() || "Bantaco";
+      const description = item.dataset.description || item.querySelector("p")?.textContent?.trim() || "";
+      const price = item.querySelector(".price")?.textContent?.trim() || item.dataset.price || "";
+      const image = item.dataset.image || "";
+
+      modalTitle.textContent = title;
+      modalDescription.textContent = description;
+      modalPrice.textContent = price;
+      modalPrice.style.display = price ? "block" : "none";
+      modalFallback.textContent = title;
+      modal.querySelector(".modal-image-wrap").classList.remove("is-fallback");
+
+      modalImage.src = image;
+      modalImage.alt = title;
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      modalClose.focus();
+    }
+
+    function closeModal() {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      modalImage.src = "";
+    }
+
+    clickableImages.forEach((item) => {
+      item.addEventListener("click", () => openModal(item));
+      item.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openModal(item);
+        }
+      });
+      item.setAttribute("tabindex", "0");
+    });
+
+    modalClose.addEventListener("click", closeModal);
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) closeModal();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && modal.classList.contains("open")) closeModal();
+    });
+
+    // Fallback para que las tarjetas con rutas de imagen editables se vean bien aunque el archivo aún no exista.
+    document.querySelectorAll(".gallery-item img, .product-card img").forEach((image) => {
+      image.addEventListener("error", () => {
+        image.closest(".gallery-item, .product-image")?.classList.add("is-fallback");
+      });
+    });
+
+    modalImage.addEventListener("error", () => {
+      modalImage.closest(".modal-image-wrap").classList.add("is-fallback");
+    });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
+  </script>
+</body>
+</html>
+ 
